@@ -27,6 +27,9 @@ app.use('/api/bookings', bookingroutes);//  for booking the stay
 
 //// mongodb database connection 
 
+if(!process.env.MONGODB_URI){
+    throw new Error("MONGODB_URI missing");
+}
 mongoose.connect(process.env.MONGODB_URI).then(()=>{
     console.log("database connected ");
 }).catch((err)=>{
@@ -40,3 +43,5 @@ app.listen(port,()=>{
 
 });
 }
+
+module.exports=app;
