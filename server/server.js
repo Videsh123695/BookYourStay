@@ -1,5 +1,11 @@
 const express=require("express")
 const app=express();
+const dns = require("dns");
+
+dns.setServers([
+    "8.8.8.8",
+    "8.8.4.4"
+]);
 
 const cors=require('cors');
 const mongoose=require('mongoose')
@@ -26,6 +32,7 @@ app.use('/api/listings', listingroutes);// for listing the hotels on the site
 app.use('/api/bookings', bookingroutes);//  for booking the stay
 
 //// mongodb database connection 
+console.log(process.env.MONGODB_URI);
 
 if(!process.env.MONGODB_URI){
     throw new Error("MONGODB_URI missing");
