@@ -17,6 +17,7 @@ router.post('/', auth, async(req, res)=>{
         });
         await booking.save();
         res.status(201).json(booking);
+        console.log("error")
     }catch(error){
         console.log(error);
         res.status(500).json({message:'Error in creating the booking'});

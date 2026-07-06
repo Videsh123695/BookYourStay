@@ -11,13 +11,13 @@ router.get('/', auth , async (req,res)=>{
         if(!profile){
             return res.status(404).json({
                 message:"profile not found"
-            })
+            });
         }
-        res.json(profile)
+        res.json(profile);
     }catch(err){
         res.status(500).json({
             message:"server error"
-        })
+        });
     }
 });
 
@@ -34,7 +34,7 @@ router.post('/', auth,async(req,res)=>{
         res.status(201).json(profile);
 
     }catch(err){
-        res.status(500).json({message:"Server Error"})
+        res.status(500).json({message:"Server Error"});
 
     }
 })
@@ -57,12 +57,12 @@ router.put('/',auth, async(req,res)=>{
             message:"profile not found"
         });
     }
-    res.json(updateprofile)
+    res.json(updateprofile);
 
     }catch(error){
         res.status(500).json({message:"can't update , profile not found with this id"});
     }
-})
+});
 
 //delete by host
 
@@ -73,14 +73,16 @@ router.delete('/', auth , async(req, res)=>{
             return res.status(404).json({
                 message:' no user exist on this  id '
             });
-            res.json({message:'profile deleted successfully'})
+           
         }
+         res.status(200).json({success:true,
+            message:'profile deleted successfully'});
 
     }catch(error){
         res.status(500).json({
-            messsage:"can't delete profile, beacuse of server error"
+            messsage:"can't delete profile, due to sever error"
 
-        })
+        });
     }
 })
 
