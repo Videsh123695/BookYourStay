@@ -62,7 +62,7 @@ router.get('/:id', auth, async(req, res)=>{
     }
 });
 
-// router to update the booking
+// router to update the booking by the booking id itself
 
 router.put('/:id', auth, async(req, res)=>{
     try{
@@ -102,7 +102,8 @@ router.delete('/:id', auth , async(req, res)=>{
             return res.status(403).json({message:'unauthorized'});
         }
 
-        await Booking.deleteOne();
+        // await Booking.deleteOne();
+        await booking.deleteOne();
 
         res.json({
             message:"Booking deleted",

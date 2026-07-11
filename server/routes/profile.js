@@ -21,23 +21,7 @@ router.get('/', auth , async (req,res)=>{
     }
 });
 
-//post
 
-router.post('/', auth,async(req,res)=>{
-    try{
-        const profiledata={...req.body, user:req.user.id};
-        const existingProfile=await Profile.findOne({user:req.user.id});
-        if(existingProfile)
-            return res.status(400).json({message:'profile already exist'});
-        const profile=new Profile(profiledata);
-        await profile.save();
-        res.status(201).json(profile);
-
-    }catch(err){
-        res.status(500).json({message:"Server Error"});
-
-    }
-})
 
 //put
 

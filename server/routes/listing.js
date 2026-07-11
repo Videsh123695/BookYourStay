@@ -14,8 +14,8 @@ router.get('/', async(req, res)=>{
 
         if(location){filter.location={$regex: location, $options:'i'};}
         if(minprice || maxprice){filter.price={};}
-        if(minprice){filter.price.$gte= +minprice;}
-        if(maxprice){filter.price.$gte= +maxprice;}
+        if(minprice){filter.price.$lte= +minprice;}
+        if(maxprice){filter.price.$lte= +maxprice;}
 
         const listings=await Listing.find(filter);
         res.json(listings);
@@ -45,7 +45,7 @@ router.get('/my-listing', auth, async(req, res)=>{
     }
 })
 
-// get listings by id
+// get listings by  listing id
 
 router.get('/:id', async(req, res)=>{
     try{
@@ -85,7 +85,7 @@ router.post('/', auth , async(req, res)=>{
     }
 });
 
-// put request 
+// put request => update listings by listing id 
 
 router.put("/:id", auth , async(req, res)=>{
 
@@ -129,7 +129,7 @@ router.put("/:id", auth , async(req, res)=>{
 
 });
 
-// delete listings by host
+// delete listings by listing id itself
 
 router.delete('/:id', auth, async(req, res)=>{
     try{
@@ -164,20 +164,5 @@ console.log("Logged User ID:", req.user.id);
     }
 });
 
-// now api router for our own listed listings
 
-router.get('/my-listing', auth, async(req, res)=>{
-    try{
-        if(!req.user.isHost){
-            return res.status(403).json({
-                message:'only host can view thier listings'
-            });
-        }
-
-        const listing=await Listing.find({hostId: req.user.id});
-        res.json(listing);
-    }catch(error){
-        res.status(500).json({message:'Error in fetching the listing'});
-    }
-})
 module.exports=router;
